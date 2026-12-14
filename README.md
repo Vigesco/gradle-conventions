@@ -45,7 +45,7 @@ For a plain library, apply `gg.vigesco.java` and Gradle's `java-library` plugin.
 
 ## Resolve a pinned plugin through Maven
 
-Once a version is published, use the public repository without credentials. For a local build, run `./gradlew publishAllPublicationsToStagingRepository` and replace the URL below with `../gradle-conventions/build/staging`.
+Once a version is published, use the public repository without credentials. For a local build, run `./gradlew clean publishAllPublicationsToStagingRepository` to remove older snapshots and replace the URL below with `../gradle-conventions/build/staging`.
 
 Replace the included build in your mod's settings with these repositories. Gradle resolves plugins before it applies the conventions.
 
@@ -73,9 +73,9 @@ For a platform subproject, add `apply false` to the root declaration. Apply the 
 
 ## Resolve Vigesco dependencies
 
-Both plugins add `VigescoReleases` to project repositories. It accepts only releases under `gg.vigesco` and its subgroups. The plugins need no Cloudflare credentials.
+For project repositories, set `vigesco.addRepository=true` in `gradle.properties`, as the example mod does. Both plugins then add `VigescoReleases`. It accepts only releases under `gg.vigesco` and its subgroups. The plugins need no Cloudflare credentials.
 
-If you manage repositories in settings, set `vigesco.addRepository=false` in `gradle.properties`. This also avoids overriding settings repositories under Gradle's default project preference. Add the filtered Maven repository above to `dependencyResolutionManagement.repositories` as well as `pluginManagement.repositories`.
+If you manage repositories in settings, leave the property unset. Gradle otherwise prefers project repositories and can ignore your settings. Add the filtered Maven repository above to `dependencyResolutionManagement.repositories` as well as `pluginManagement.repositories`.
 
 ## Stage a publication
 

@@ -91,6 +91,33 @@ class ConsumerTest {
 					"<artifactId>core</artifactId><version>1.0</version><packaging>pom</packaging></project>"
 			)
 		}
+		runner("help", "-Pvigesco.addRepository=true").build()
+	}
+
+	@Test
+	fun `applying the Java plugin preserves repositories managed by settings`() {
+		consumer.resolve("settings.gradle.kts").appendText(
+			"\n" + """
+			dependencyResolutionManagement {
+				repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+				repositories { maven { url = uri("fixtures") } }
+			}
+			""".trimIndent()
+		)
+		consumer.resolve("build.gradle.kts").writeText(
+			"""
+			plugins { id("gg.vigesco.java") version "$version" }
+			dependencies { implementation("example:lib:1") }
+			check(configurations.compileClasspath.get().singleFile.name == "lib-1.jar")
+			""".trimIndent()
+		)
+		val directory = consumer.resolve("fixtures/example/lib/1")
+		directory.mkdirs()
+		directory.resolve("lib-1.pom").writeText(
+			"<project><modelVersion>4.0.0</modelVersion><groupId>example</groupId>" +
+				"<artifactId>lib</artifactId><version>1</version></project>"
+		)
+		directory.resolve("lib-1.jar").createNewFile()
 		runner("help").build()
 	}
 

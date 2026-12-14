@@ -14,8 +14,8 @@ import org.gradle.kotlin.dsl.withType
 class VigescoJavaPlugin : Plugin<Project> {
 	override fun apply(project: Project) {
 		project.pluginManager.apply(JavaPlugin::class.java)
-		// Builds that centralise repository declarations can opt out in gradle.properties.
-		if (project.providers.gradleProperty("vigesco.addRepository").orNull != "false") {
+		// An implicit project repository would hide repositories declared in settings.
+		if (project.providers.gradleProperty("vigesco.addRepository").orNull == "true") {
 			project.repositories.maven {
 				name = "VigescoReleases"
 				url = project.uri("https://maven.vigesco.gg/releases")
