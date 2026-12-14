@@ -29,7 +29,8 @@ jobs:
           else
             version="${GITHUB_REF_NAME#v}"
             [[ "$version" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$ ]]
-            [[ "${version,,}" != *-snapshot ]]
+            [[ "${version,,}" != *snapshot ]]
+            [[ ! "$version" =~ -[0-9]{8}\.[0-9]{6}-[0-9]+$ ]]
           fi
           ./gradlew clean build publishAllPublicationsToStagingRepository -PreleaseVersion="$version"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
