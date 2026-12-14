@@ -1,0 +1,15 @@
+[mod]
+id = "vigesco_example"
+name = "Vigesco Example"
+version = "0.1.0"
+description = "A minimal NeoForge mod for testing the Vigesco conventions."
+license = "All Rights Reserved"
+
+[project]
+namespace = "gg.vigesco.example"
+
+[minecraft]
+version = "1.21.1"
+
+[platforms.neoforge]
+version = "21.1.268"
